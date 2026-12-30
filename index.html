@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ibrahim Al Bulshi — AI, Data &amp; Software Engineering Portfolio</title>
+  <meta name="description" content="Final-year B.Tech AI & Data Science student building open-source LLM routing, RAG evaluation, and streaming data pipelines in Python and TypeScript." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-hover: #182033;
+      --border: #232d42;
+      --text: #e6edf7;
+      --muted: #93a4be;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 980px; margin: 0 auto; padding: 48px 20px 80px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 32px;
+      margin-bottom: 36px;
+    }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600;
+      color: var(--green); background: var(--green-soft);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    h1 { font-size: clamp(28px, 4.5vw, 42px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .subtitle { font-size: 18px; color: var(--muted); max-width: 720px; margin-bottom: 20px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--accent); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #06121e; border-color: var(--accent); }
+    .btn-primary:hover { background: #60cdff; color: #06121e; }
+
+    .metrics-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px; margin-bottom: 40px;
+    }
+    .metric-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px 18px;
+    }
+    .metric-val { font-size: 24px; font-weight: 800; color: var(--text); }
+    .metric-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    h2 {
+      font-size: 20px; font-weight: 700; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-soft); color: var(--accent); border-color: var(--accent);
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 44px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card h3 { font-size: 17px; font-weight: 700; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .badge-merged { background: var(--purple-soft); color: var(--purple); }
+    .card p { font-size: 14px; color: var(--muted); }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--text);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .tag {
+      font-size: 11.5px; color: var(--muted); background: #0d1320;
+      border: 1px solid var(--border); padding: 2px 8px; border-radius: 5px;
+    }
+
+    .pr-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 44px; }
+    .pr-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .pr-item strong { color: var(--text); }
+    .pr-desc { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 44px; }
+    .skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .skill-group h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 8px; }
+    .skill-group p { font-size: 13.5px; color: var(--muted); }
+
+    footer { border-top: 1px solid var(--border); padding-top: 24px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="status-pill"><span class="dot"></span> Open to Remote &amp; International Internships, Part-Time &amp; Contract Roles (2027)</div>
+      <h1>Ibrahim Ali Murad Al Bulshi</h1>
+      <p class="subtitle">
+        Final-year B.Tech in AI &amp; Data Science student (UTAS, GPA 3.3/4.0, Expected Jun 2027). I build benchmarked open-source LLM routing, RAG evaluation, and streaming data pipelines in Python and TypeScript.
+      </p>
+      <div class="links">
+        <a class="btn btn-primary" href="mailto:tizx2tr3ip@gmail.com">Email Me</a>
+        <a class="btn" href="https://github.com/duneborn" target="_blank" rel="noopener">GitHub (@duneborn)</a>
+        <a class="btn" href="https://www.linkedin.com/in/%D8%A7%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85-%D8%A7%D9%84%D8%A8%D9%84%D9%88%D8%B4%D9%8A-2b1043396/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </header>
+
+    <section class="metrics-strip">
+      <div class="metric-card">
+        <div class="metric-val">4 Merged</div>
+        <div class="metric-label">Open-Source PRs (Dec 2026)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">0.9657 AUC</div>
+        <div class="metric-label">LLMGate CPU Router (1.41 ms)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">653,900</div>
+        <div class="metric-label">Rows Streamed in ~577 MB RAM</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">92.9% R@5</div>
+        <div class="metric-label">RAGCheck Hybrid Retrieval</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>
+        <span>Featured Projects</span>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="ai">AI / ML &amp; LLM</button>
+          <button class="filter-btn" data-filter="systems">Backend &amp; Data</button>
+        </div>
+      </h2>
+      <div class="grid" id="project-grid">
+        <article class="card" data-cat="ai systems">
+          <div class="card-top">
+            <h3><a href="https://github.com/duneborn/llmgate" target="_blank" rel="noopener">LLMGate</a></h3>
+            <span class="badge">AI + Backend</span>
+          </div>
+          <p>OpenAI-compatible REST &amp; SSE API proxy with a lightweight CPU prompt router, SQLite semantic cache, per-key rate limits (HTTP 429), budget caps (HTTP 402), and React + TypeScript control plane.</p>
+          <div class="stat-box"><strong>Measured:</strong> 0.9657 ROC-AUC (90.65% acc) on 8,000 Dolly-15k/GSM8K prompts at 1.41 ms CPU latency; ~50% est. API cost savings.</div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">scikit-learn</span><span class="tag">SQLite</span><span class="tag">Docker</span></div>
+        </article>
+
+        <article class="card" data-cat="ai systems">
+          <div class="card-top">
+            <h3><a href="https://github.com/duneborn/ragcheck" target="_blank" rel="noopener">RAGCheck</a></h3>
+            <span class="badge">RAG Eval</span>
+          </div>
+          <p>Full-stack search and hallucination verification workbench comparing Okapi BM25, TF-IDF/SVD, and Hybrid retrieval with claim-level faithfulness inspection.</p>
+          <div class="stat-box"><strong>Measured:</strong> 92.9% Recall@5 &amp; 0.8745 NDCG@10 across 1,204 SQuAD v2 passages and 2,000 queries (12.53 ms p50).</div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Okapi BM25</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Ollama</span></div>
+        </article>
+
+        <article class="card" data-cat="systems ai">
+          <div class="card-top">
+            <h3><a href="https://github.com/duneborn/healpipe" target="_blank" rel="noopener">HealPipe</a></h3>
+            <span class="badge">Data Pipeline</span>
+          </div>
+          <p>4-stage batch-streaming Python data pipeline that detects corrupted records, validates with Pydantic v2, isolates unrecoverable rows into a Dead-Letter Queue, and writes DuckDB/Parquet tables.</p>
+          <div class="stat-box"><strong>Measured:</strong> 653,900 Yelp reviews streamed at 2,654 rows/s in flat ~577 MB RAM; 4.89 ms DuckDB OLAP scans; 79.6% unseen sentiment accuracy.</div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">PyArrow</span><span class="tag">DuckDB</span><span class="tag">Pydantic</span><span class="tag">Airflow</span><span class="tag">Pytest</span></div>
+        </article>
+
+        <article class="card" data-cat="ai">
+          <div class="card-top">
+            <h3><a href="https://github.com/duneborn/preflab" target="_blank" rel="noopener">PrefLab</a></h3>
+            <span class="badge">ML Auditing</span>
+          </div>
+          <p>RLHF &amp; DPO preference dataset auditing pipeline using MinHash LSH deduplication, Mann-Whitney U / Cohen's d length-bias tests, and leakage-free train/val/test splits.</p>
+          <div class="stat-box"><strong>Measured:</strong> Audited 173,659 real pairs (HH-RLHF &amp; Orca-DPO); removed 740 exact duplicates &amp; 681 near-duplicate clusters in O(N) time.</div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">scikit-learn</span><span class="tag">Parquet</span></div>
+        </article>
+
+        <article class="card" data-cat="systems">
+          <div class="card-top">
+            <h3><a href="https://github.com/duneborn/cdcstream" target="_blank" rel="noopener">CDCStream</a></h3>
+            <span class="badge">Streaming</span>
+          </div>
+          <p>Real-time Change Data Capture service streaming database INSERT/UPDATE/DELETE events with idempotent deduplication, WebSocket live broadcasting, and SHA-256 replica consistency checks.</p>
+          <div class="stat-box"><strong>Highlights:</strong> Local SQLite CI test mode, Dead-Letter Topic isolation, and automated Pytest verification.</div>
+          <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Python</span><span class="tag">WebSockets</span><span class="tag">SQLite</span><span class="tag">Docker</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Merged Open-Source Contributions</h2>
+      <div class="pr-list">
+        <div class="pr-item">
+          <div>
+            <strong><a href="https://github.com/OpenAgentHQ/openagent-eval/pull/694" target="_blank" rel="noopener">OpenAgentHQ/openagent-eval #694</a></strong>
+            <div class="pr-desc">Replaced a flaky wall-clock concurrency test with deterministic <code>threading.Barrier</code> synchronization in <code>test_agent_pipeline.py</code>.</div>
+          </div>
+          <span class="badge badge-merged">MERGED</span>
+        </div>
+        <div class="pr-item">
+          <div>
+            <strong><a href="https://github.com/vprusso/toqito/pull/2353" target="_blank" rel="noopener">vprusso/toqito #2353</a></strong>
+            <div class="pr-desc">Added branch-coverage regression test for non-Alice/Bob single-symbol indexing in <code>_word_to_p_cg_index</code> (Codecov 100% pass).</div>
+          </div>
+          <span class="badge badge-merged">MERGED</span>
+        </div>
+        <div class="pr-item">
+          <div>
+            <strong><a href="https://github.com/OpenAgentHQ/openagent-eval/pull/549" target="_blank" rel="noopener">OpenAgentHQ/openagent-eval #549</a></strong>
+            <div class="pr-desc">Fixed Gemini LLM provider docstring examples to call <code>generate_with_usage()</code> matching <code>LLMResponse</code> and passed Python 3.11/3.12 CI.</div>
+          </div>
+          <span class="badge badge-merged">MERGED</span>
+        </div>
+        <div class="pr-item">
+          <div>
+            <strong><a href="https://github.com/XMCesari/drawpyo/pull/194" target="_blank" rel="noopener">XMCesari/drawpyo #194</a></strong>
+            <div class="pr-desc">Fixed macOS POSIX trailing-slash path-handling test failure (<code>NotADirectoryError</code>) while preserving file-integrity assertions and passing <code>black</code> &amp; CI.</div>
+          </div>
+          <span class="badge badge-merged">MERGED</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Skills &amp; Education</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h4>Languages</h4>
+          <p>Python, TypeScript, JavaScript, SQL, HTML5, CSS3</p>
+        </div>
+        <div class="skill-group">
+          <h4>AI, ML &amp; Data</h4>
+          <p>PyTorch, TensorFlow/Keras, scikit-learn, HuggingFace Datasets, NumPy, Pandas, SciPy, Okapi BM25, Ollama, DuckDB, PyArrow/Parquet</p>
+        </div>
+        <div class="skill-group">
+          <h4>Web &amp; Backend</h4>
+          <p>FastAPI, React, REST APIs, SSE, WebSockets, PostgreSQL, SQLite, Redis, Pydantic, Docker, Linux, Pytest, GitHub Actions</p>
+        </div>
+        <div class="skill-group">
+          <h4>Education</h4>
+          <p><strong>UTAS Muscat</strong> — B.Tech in AI &amp; Data Science (Sep 2023 – Expected Jun 2027, GPA 3.3/4.0, Year 4 On-Job Training credit).</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Ibrahim Ali Murad Al Bulshi · <a href="mailto:tizx2tr3ip@gmail.com">tizx2tr3ip@gmail.com</a> · +968 95074911</span>
+      <span>Built &amp; hosted on <a href="https://github.com/duneborn" target="_blank" rel="noopener">GitHub Pages</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#project-grid .card');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        cards.forEach(c => {
+          c.classList.toggle('hidden', f !== 'all' && !c.dataset.cat.includes(f));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
