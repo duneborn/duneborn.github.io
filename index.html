@@ -170,6 +170,36 @@
       <div class="grid" id="project-grid">
         <article class="card" data-cat="ai">
           <div class="card-top">
+            <h3><a href="https://github.com/duneborn/fsm-json-decoder" target="_blank" rel="noopener">FSM-JSON-Decoder</a></h3>
+            <span class="badge">LLM Inference</span>
+          </div>
+          <p>Deterministic Finite-State Machine (FSM) token-masking constrained JSON decoder compiling typed JSON schemas into a character/token DFA that enforces 100% schema-valid outputs with zero retries.</p>
+          <div class="stat-box"><strong>Measured:</strong> 100.0% valid JSON vs. 57.67% unconstrained baseline (127/300 retries eliminated, 2.95 ms p95, green Python 3.11/3.12 CI).</div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">FSM / DFA</span><span class="tag">LLM Decoding</span><span class="tag">JSON Schema</span><span class="tag">Pytest</span></div>
+        </article>
+
+        <article class="card" data-cat="systems">
+          <div class="card-top">
+            <h3><a href="https://github.com/duneborn/modbus-rtu-lab" target="_blank" rel="noopener">Modbus-RTU-Lab</a></h3>
+            <span class="badge">ICS / SCADA</span>
+          </div>
+          <p>Pure-Python binary Modbus RTU/TCP protocol engine (CRC-16/Modbus), 4-way industrial IEEE-754 float32 word-swap codec (ABCD/CDAB/BADC/DCBA), virtual PLC simulator, and fault-injection fuzzer.</p>
+          <div class="stat-box"><strong>Measured:</strong> 24,554.7 frames/sec across 2,000 float32 roundtrips; 1,000/1,000 fuzz cases with 0 crashes (21/21 pytest, green CI).</div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Modbus RTU/TCP</span><span class="tag">CRC-16</span><span class="tag">IEEE-754</span><span class="tag">Fuzzing</span></div>
+        </article>
+
+        <article class="card" data-cat="systems">
+          <div class="card-top">
+            <h3><a href="https://github.com/duneborn/alarm-storm-rca" target="_blank" rel="noopener">Alarm-Storm-RCA</a></h3>
+            <span class="badge">Telecom / SRE</span>
+          </div>
+          <p>Causal-graph telecom alarm-storm Root-Cause Analysis (RCA) engine paired with a formally guarded auto-remediation state machine enforcing cooldowns, restart budgets, and cluster quorum limits.</p>
+          <div class="stat-box"><strong>Measured:</strong> Compressed 611 cascading 4-tier telecom alarms → 1 root cause (99.84% noise reduction in 2.35 ms) with zero restart loops.</div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Causal Graphs</span><span class="tag">Telecom RCA</span><span class="tag">State Machine</span><span class="tag">CI</span></div>
+        </article>
+
+        <article class="card" data-cat="ai">
+          <div class="card-top">
             <h3><a href="https://github.com/duneborn/arabic-rag-bench" target="_blank" rel="noopener">Arabic-RAG-Bench</a></h3>
             <span class="badge">Arabic + EN RAG</span>
           </div>
